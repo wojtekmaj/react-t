@@ -9,12 +9,15 @@ Simple translation module for React applications.
 - Install by executing `npm install @wojtekmaj/react-t` or `yarn add @wojtekmaj/react-t`.
 - Setup by adding `import { TProvider } from '@wojtekmaj/react-t'` and wrapping your app in `<TProvider />`.
 - Add languages by creating a JSON file, like this:
+
   ```json
   {
     "Hello world!": "Hallo Welt!"
   }
   ```
+
   and adding `languageFiles` to `<TProvider />`, like this:
+
   ```tsx
   <TProvider languageFiles={{ 'de-DE': () => import('./de-DE.json') }} />
   ```
@@ -90,18 +93,21 @@ Wrap your app in `<TProvider />`.
 Define `languageFiles` prop that contains an object of:
 
 - functions that return promises:
+
   ```ts
   {
     'de-DE': () => import('./myLanguageFile.json'),
   }
   ```
 - functions that return language files:
+
   ```ts
   {
     'de-DE': () => myLanguageFile,
   }
   ```
 - language files:
+
   ```ts
   {
     'de-DE': myLanguageFile,
@@ -118,7 +124,7 @@ If you want to override locale, wrap components that should use a different loca
   <TProvider locale="de-DE">
     <AndThisComponentWillUseGermanLocale />
   </TProvider>
-</TProvider>
+</TProvider>;
 ```
 
 ### Usage of the `T` component:
