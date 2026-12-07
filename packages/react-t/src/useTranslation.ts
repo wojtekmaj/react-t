@@ -58,8 +58,7 @@ function applyArg(
     if (!isLast) {
       arr.push(
         isValidElement(replacement)
-          ? // biome-ignore lint/suspicious/noArrayIndexKey: index is stable here
-            cloneElement(replacement, { key: `${keyPrefix}-${index}` })
+          ? cloneElement(replacement, { key: `${keyPrefix}-${index}` })
           : replacement,
       );
     }
@@ -160,10 +159,8 @@ export default function useTranslation(
     (languageFiles && locale && languageFiles[locale] ? languageFiles[locale] : null) || null;
 
   const languageFile = suspend
-    ? // biome-ignore lint/correctness/useHookAtTopLevel: We know that suspend will never change
-      useLanguageFileSuspense(getterOrLanguageFile)
-    : // biome-ignore lint/correctness/useHookAtTopLevel: We know that suspend will never change
-      useLanguageFileState(getterOrLanguageFile);
+    ? useLanguageFileSuspense(getterOrLanguageFile)
+    : useLanguageFileState(getterOrLanguageFile);
 
   if (!string) {
     return string;
