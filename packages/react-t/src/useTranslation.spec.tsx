@@ -421,6 +421,20 @@ describe('useTranslation() hook', () => {
     await vi.waitFor(() => expect(result.current).toBe('Hallo Welt!'));
   });
 
+  it('returns the original phrase when the key is inherited from Object.prototype', async () => {
+    function wrapper({ children }: { children: React.ReactNode }) {
+      return (
+        <TProvider languageFiles={languageFiles} locale="de-DE">
+          {children}
+        </TProvider>
+      );
+    }
+
+    const { result } = await renderHook(() => useTranslation('constructor'), { wrapper });
+
+    expect(result.current).toBe('constructor');
+  });
+
   it('returns empty string if the translated phrase is an empty string', async () => {
     function wrapper({ children }: { children: React.ReactNode }) {
       return (

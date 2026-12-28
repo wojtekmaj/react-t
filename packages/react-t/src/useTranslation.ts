@@ -16,7 +16,9 @@ import type {
 } from './shared/types.js';
 
 function getRawTranslatedString(string: string, languageFile: LanguageFile | null): string {
-  return languageFile?.[string] ?? string;
+  const translation = languageFile?.[string];
+
+  return typeof translation === 'string' ? translation : string;
 }
 
 function applyArg(
